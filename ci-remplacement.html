@@ -1,0 +1,123 @@
+<link rel="stylesheet" href="css/normalize.css">
+<link rel="stylesheet" href="css/main.css">
+<script src="js/vendor/modernizr-2.6.2.min.js"></script>
+
+<!-- Add your site or application content here -->
+<div id='contenu'>
+<header class='intro'>	
+		<h1>Calculateur de CI pour remplacement</h1>
+	<br />
+</header>
+<main>
+<div id='total-ci'>
+	<label for='resultat-ci'>Votre CI: </label>
+	<input class='champ-gros' type='text' name='resultat-ci' id='boite-total-ci' value='0' size='5'  maxlength="5" disabled />
+</div>
+<form id="form-ci">
+<ol id="lesRemplacements">
+<li class='uneSession' role='form' >
+	<h2 class='saison'>Remplacement de <input type='text' class='inputNbSemaines champ-petit masterTooltip'  title ="Le nombre de semaines de remplacement. 0.2 = une journée." name='nbSemaines' size='2' maxlength='6' value='' /> semaines sur 15</h2>
+	
+	
+	<div class='col-gauche'>
+		<label for='' class='phat-label' >Nombre de cours différents:</label>
+	<input type='text' name='nbCours' title='' value='0' class='champ-petit inputNbCours' size='2'  maxlength="2" required />
+	<label for='nbStages' class='phat-label'>Nombre de stages différents:</label><input type='text' name='nbStages' value='0' class='champ-petit inputNbStages' size='2' maxlength='2' required />
+	
+	<p class='expli'></p>
+	</div>
+	<div class='col-droite'>
+		<label for='nom' class='phat-label' >Pourcentage de libération:</label>
+	<input type='text' name='libe'  title='La somme de vos libérations sur 100%.' value='0' class='champ-petit inputLibe masterTooltip' size='5'  maxlength="6" required /><p class='pourcent'>%</p>
+
+	<p class='expli'></p>
+	</div>
+
+	<h3>Votre tâche pour ces semaines: </h3>
+	
+	<!-- DIV généric, sans ID. On travaille avec des array. Faudrait avoir une liste pour les items... -->
+	<ol class='listeCours'>
+		<p class='label-nomCours'>numéro du cours (optionnel)</p>
+		<p class='label-nbHeures'>nbHeures</p>
+		<p class='label-nbGr'>nbGroupes</p>
+		<p class='label-nbEtu'>nbÉtu</p>
+		<a class='ajoutExtra masterTooltip lettre-icone' onclick='return false;' href='#' title="Voir les options. Si vous savez ce que vous faites..."><img src="img/plus.png" alt='+' witdh='15' height='15'></a>
+		<p class='label-Prep extraLabel'>Prep</p>
+		<p class='label-Prest extraLabel'>Prest</p>
+		<p class='label-NES extraLabel'>NES</p>
+		<p class='label-PES extraLabel'>PES</p>
+		<p class='label-Soins extraLabel'>StgSoins</p>
+		<a class='killExtra lettre-icone masterTooltip' style="display:none;" onclick="return false;" href="#" title="Faire disparaître les options. Attention: elles seront tout de même prises en compte!"><img src="img/ixxe.png" alt='x' witdh='15' height='15'></a>
+		<li class='unCours'>
+			<h4 class='label-cours'>Cours </h4>
+			<ol class='liste-details'>
+				<li class='cache-mobile'><input type='text' name='nomCours[]'  title='Champ optionnel: identifiant du cours.' value='' class='champ-nom nomCours masterTooltip' size='10'  maxlength='20'  /></li>
+				<li><label for='nbHeures[]' class='alt-label'>nbHeures:</label><input type='text' name='nbHeures[]' title='Heures de théorie + heures de laboratoire pour ce cours, conformément au devis. (Normalement entre 3 et 6)' value='' class='champ-mini nbHeures masterTooltip' size='2'  maxlength='2' required /></li>			
+				<li><label for='nbGr[]' class='alt-label'>nbGr:</label><input type='text' name='nbGr[]' title='Nombre de groupes'  value='' class='champ-mini nbGroupes masterTooltip' size='3'  maxlength='3' required /></li>
+				<li><label for='nbEtu[]' class='alt-label'>nbEtu:</label><input type='text' name='nbEtu[]' title="Nombre *total* d'étudiants pour ce cours, tous groupes confondus" value='' class='champ-mini nbEtudiants masterTooltip' size='3'  maxlength='3' required /></li>
+				<li class='extra'>
+					<label for='cptPrep[]' class='alt-label'>Prep</label>
+					<input type='checkbox' name='cptPrep[]' title='Calculer cette préparation. Ou pas.'  checked='checked' class=' masterTooltip extra-Checkbox cptPrep '  />
+				</li>
+				<li class='extra'>
+					<label for='cptPrest[]' class='alt-label'>Prest</label>
+					<input type='checkbox' name='cptPrest[]' title='Calculer cette *prestation*. Ou pas.'  checked='checked' class=' masterTooltip extra-Checkbox cptPrest' />
+				</li>
+				<li class='extra'>
+					<label for='cptNES[]' class='alt-label'>NES</label>
+					<input type='checkbox' name='cptNES[]' title="Calculer le NES."  checked='checked' class='masterTooltip extra-Checkbox cptNES'  />
+				</li>
+				<li class='extra'>
+					<label for='cptPES[]' class='alt-label'>PES</label>
+					<input type='checkbox' name='cptPES[]' title="Calculer les PES."  checked='checked' class='masterTooltip extra-Checkbox cptPES'  />
+				</li>
+				<li class='extra'>
+					<label for='stgSoins[]' class='alt-label'>Stg Soins</label>
+					<input type='checkbox' name='stgSoins[]' title="Il s'agit d'un stage en Soins Infirmiers. Le facteur pour la prestation doit être ajusté à 1.28."   class='masterTooltip extra-Checkbox stgSoins'  />
+				</li>
+			</ol>
+			
+		</li>
+	</ol>
+	
+	<ol id='listeStagesAutomne' class='listeStage'>
+		<p class='label-nomStage'>identifiant du stage (optionnel)</p>
+		<p class='label-nejk'>NejK</p>
+		<p class='label-nbEtuStage'>nbEtu</p>
+		<p class='label-prop'>Proportion (/100)</p>
+		<li class='unStage'>
+			<h4 class='label-stage'>Stage</h4>
+			<ol class='liste-details'>
+				<li class='cache-mobile'><input type='text' name='nomStage[]' value='' class='champ-nom nomStage'></li>
+				<li><label for='NejK' class='alt-label'>NejK</label><input type='text' name='nbNejK[]' title="Paramètre NejK local pour le stage." value='' class='champ-mini nbNejK masterTooltip' size='4' maxlength='6' /></li>
+				<li><label for='nbEtuStage[]' class='alt-label'>nbEtu</label><input type='text' name='nbEtuStage[]' title="Nombre *total* d'étudiants pour ce stage." value='' class='champ-mini nbEtudiantsStage masterTooltip'></li>
+				<li><label for='propStage[]' class='alt-label'>Proportion (/100)</label><input type='text' title="Proportion du stage donnée en pourcentage." size='3' class='champ-mini propStage masterTooltip' name='propStage[]' maxlength='3'/></li>
+			</ol>
+		</li>
+	</ol>
+	<div class='sous-total-ci'>
+		<label for='resultat-ci'>Sous-total: </label>
+		<input type='text' name='resultat-ci' class='resultat-ci' value='0' size='5'  maxlength="5" disabled />
+	</div>
+	<h2 class='zeCI' ></h2>
+</li><!-- fin d'une période de remplacement -->
+</ol>
+<div id='boite-plus'>
+	<a class='plusSemaine bouton' onclick='return false;' href='#'>Ajouter une série</a>
+</div>
+</form>
+ <div id='calcul'>
+	<h2>Relevé de calcul</h2>
+	<p id='compteurTotal'></p>
+</div>
+ 
+</main>
+<footer role='contentinfo'>
+<p>Publié sous <a href='https://www.gnu.org/licenses/quick-guide-gplv3.fr.html'>GPLv3</a>. © Yves-André Bergeron & Guillaume Loignon 2018</p>
+</footer>
+</div> <!-- fin div contenu -->
+
+
+
+<script src="js/plugins.js"></script>
+<script src="js/sessiondemarde.js"></script>
